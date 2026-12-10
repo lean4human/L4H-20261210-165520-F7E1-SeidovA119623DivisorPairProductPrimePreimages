@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $S_2(n)$ be the second elementary symmetric function of its positive divisors. Equivalently, $S_2(n)$ is the sum of $de$ over all unordered pairs of distinct positive divisors $d$ and $e$ of $n$. This is the value of OEIS A119616 at index $n$.",
+      "id": "divisor-pair-sum",
+      "lean_fragment": "noncomputable def A119623.S2 (n : ℕ) : ℕ :=\n  n.divisors.val.esymm 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Seidov conjectured that if $n$ is composite and $p=S_2(n)$ is prime,",
+      "id": "composite-index-and-prime-value",
+      "lean_fragment": "∀ n : ℕ, ¬ n.Prime → 1 < n → (A119623.S2 n).Prime →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "then for every positive integer $m$, the equality $S_2(m)=p$ holds if and only if $m=n$ or $m=p$. Thus $p$ occurs exactly twice in A119616, at the composite index $n$ and at the prime index $p$.",
+      "id": "all-preimages-in-both-directions",
+      "lean_fragment": "∀ m : ℕ, A119623.S2 m = A119623.S2 n ↔ (m = n ∨ m = A119623.S2 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A prime $p$ has just the positive divisors $1$ and $p$, so $S_2(p)=p$.",
+      "id": "prime-index-occurrence",
+      "lean_fragment": "n.divisors.val.esymm 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ¬ n.Prime → 1 < n → (A119623.S2 n).Prime →\n    ∀ m : ℕ, A119623.S2 m = A119623.S2 n ↔ (m = n ∨ m = A119623.S2 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Lean the divisor set of $0$ is empty and $S_2(0)=0$, so quantifying over all natural-number preimages gives the same assertion.",
+      "id": "zero-index-extension",
+      "lean_fragment": "n.divisors.val.esymm 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ¬ n.Prime → 1 < n → (A119623.S2 n).Prime →\n    ∀ m : ℕ, A119623.S2 m = A119623.S2 n ↔ (m = n ∨ m = A119623.S2 n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d6880d02b1640b068ad24caef6dcaa7d08e24750",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses exact occurrence twice as a biconditional covering all natural comparison indices under the composite-index and prime-value guards.",
+      "credit": "A119623 credits Zak Seidov for the entry dated June 8, 2006 and labels exact multiplicity a conjecture. TrureTuring supplies the later formal proof at the fixed revision.",
+      "motivation": "A119623 records composite indices where the second elementary symmetric sum of the divisors, the A119616 value, is prime. Each such value is already attained at its own prime index.",
+      "statement": "For each positive integer $n$, let $S_2(n)$ be the second elementary symmetric function of its positive divisors. Equivalently, $S_2(n)$ is the sum of $de$ over all unordered pairs of distinct positive divisors $d$ and $e$ of $n$. This is the value of OEIS A119616 at index $n$.\n\nSeidov conjectured that if $n$ is composite and $p=S_2(n)$ is prime, then for every positive integer $m$, the equality $S_2(m)=p$ holds if and only if $m=n$ or $m=p$. Thus $p$ occurs exactly twice in A119616, at the composite index $n$ and at the prime index $p$.",
+      "title": "Seidov’s divisor-pair product sum conjecture (OEIS A119623)"
+    },
+    "zh": {
+      "contribution": "冻结目标用双条件刻画这两个原像。Lean 检验所有自然数下标，零处函数值为零，原猜想的正整数范围与之等价。",
+      "credit": "OEIS A119623 的 AUTHOR 栏记载条目作者 Zak Seidov 及日期 2006 年 6 月 8 日。COMMENTS 栏记述猜想，TrureTuring 的固定声明给出后续形式化证明。",
+      "motivation": "A119623 收录 A119616 在合数下标处取素数值的下标。这个素数值在以自身为下标时也会出现。",
+      "statement": "对于每个正整数 $n$，记其正约数的二阶初等对称函数为 $S_2(n)$。等价地，$S_2(n)$ 是 $n$ 的不同正约数 $d$ 和 $e$ 的乘积 $de$ 之和，每个无序对只计一次。这就是 OEIS A119616 在下标 $n$ 处的值。\n\n塞多夫猜想，若 $n$ 是合数且 $p=S_2(n)$ 是素数，则对每个正整数 $m$，$S_2(m)=p$ 当且仅当 $m=n$ 或 $m=p$。也就是说，$p$ 在 A119616 中恰好出现两次，分别位于合数下标 $n$ 和素数下标 $p$。",
+      "title": "塞多夫关于约数对乘积和的猜想（OEIS A119623）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165520-F7E1-SeidovA119623DivisorPairProductPrimePreimages",
+  "review_scope": {
+    "boundary_cases": "The divisor sets of zero and one in Lean have fewer than two elements, so their S2 values are zero. A prime p has divisors 1 and p, giving S2(p)=p.",
+    "correspondence": {
+      "conclusion": "For all comparison indices m, S2(m)=p holds exactly when m is n or p. Since n is composite and p is prime these are two distinct indices.",
+      "correspondence": "Substitute S2(n) for the source notation p. The forward implication excludes further occurrences and the reverse implication includes both specified indices.",
+      "definitions": "A119616 is the second elementary symmetric function of the positive divisors of each index. The Lean expression n.divisors.val.esymm 2 implements the unordered divisor-pair sum.",
+      "hypotheses": "Each trigger index n is greater than one and nonprime, and its value p = S2(n) is prime. The m binder ranges independently over the comparison indices.",
+      "reviewer": "site-review-n_AS6_X8QjuqIQi4-KnY8AOGdYWMJ1Zdo0qhMLidEaA",
+      "scope": "The single independent claim in A119623 is exact multiplicity. The prime-index identity, enumeration and A119616 link supply its context. The pinned TrureTuring classification lemma is part of the later proof.",
+      "source_statement": "A119623 COMMENTS ends with “at least twice (and conjecture is that exactly twice).” Together with NAME and the opening of COMMENTS, this asks for exact multiplicity in A119616 for prime values attained at composite indices."
+    },
+    "dependencies": "The frozen target uses Mathlib’s Nat.divisors, Multiset.esymm and natural primality. The registered proof citation depends on the pinned TrureTuring theorem with the same statement.",
+    "domains": "The source uses positive integers for the sequence indices. Lean uses naturals, restricts the trigger by 1 < n and keeps every natural m.",
+    "nonvacuity": "The initial example shown in A119623 has composite index 6 and prime value 47. The two exhibited indices 6 and 47 are distinct.",
+    "preparer": "site-publication-d6880d02b1640b068ad24caef6dcaa7d08e24750",
+    "reviewer": "site-review-n_AS6_X8QjuqIQi4-KnY8AOGdYWMJ1Zdo0qhMLidEaA",
+    "source_sha256": "10a13c20ae4f787c69593346076102c748abc7c4dd21732c07edcddf172df916",
+    "target_digest": "576cbf9929431590363c9b1a2e6d160d9bfd1cf053f863d6f3a69b949a92cb80"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zak Seidov"
+    ],
+    "locator": "A119623, COMMENTS, final clause, “at least twice (and conjecture is that exactly twice).” The NAME and the preceding sentences of COMMENTS specify the composite inputs and their prime values in A119616.",
+    "path": "README.md",
+    "prior_credit": "Zak Seidov posed the conjecture in OEIS A119623 in 2006. At the cited commit, TrureTuring’s seidov_conjecture proves both directions of the preimage characterization, including exclusion of all further natural-number preimages.",
+    "revision": "d6880d02b1640b068ad24caef6dcaa7d08e24750",
+    "sha256": "10a13c20ae4f787c69593346076102c748abc7c4dd21732c07edcddf172df916"
+  },
+  "source_digest": "10a13c20ae4f787c69593346076102c748abc7c4dd21732c07edcddf172df916",
+  "sources": {
+    "README.md": {
+      "sha256": "10a13c20ae4f787c69593346076102c748abc7c4dd21732c07edcddf172df916"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The second elementary symmetric function of the finite divisor set. -/\nnoncomputable def A119623.S2 (n : ℕ) : ℕ :=\n  n.divisors.val.esymm 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ¬ n.Prime → 1 < n → (A119623.S2 n).Prime →\n    ∀ m : ℕ, A119623.S2 m = A119623.S2 n ↔ (m = n ∨ m = A119623.S2 n)\n",
+    "state": "preparing",
+    "target_digest": "576cbf9929431590363c9b1a2e6d160d9bfd1cf053f863d6f3a69b949a92cb80"
+  },
+  "target_id": "proposition"
+}
