@@ -24,6 +24,30 @@
           "value": "该猜想问的是，约数对乘积和的同一个素数值是否可能在多个合数下标处出现。"
         }
       },
+      "review": {
+        "boundary_cases": "The divisor sets of zero and one in Lean have fewer than two elements, so their S2 values are zero. A prime p has divisors 1 and p, giving S2(p)=p.",
+        "correspondence": {
+          "conclusion": "For all comparison indices m, S2(m)=p holds exactly when m is n or p. Since n is composite and p is prime these are two distinct indices.",
+          "correspondence": "Substitute S2(n) for the source notation p. The forward implication excludes further occurrences and the reverse implication includes both specified indices.",
+          "definitions": "A119616 is the second elementary symmetric function of the positive divisors of each index. The Lean expression n.divisors.val.esymm 2 implements the unordered divisor-pair sum.",
+          "hypotheses": "Each trigger index n is greater than one and nonprime, and its value p = S2(n) is prime. The m binder ranges independently over the comparison indices.",
+          "reviewer": "site-review-n_AS6_X8QjuqIQi4-KnY8AOGdYWMJ1Zdo0qhMLidEaA",
+          "scope": "The single independent claim in A119623 is exact multiplicity. The prime-index identity, enumeration and A119616 link supply its context. The pinned TrureTuring classification lemma is part of the later proof.",
+          "source_statement": "A119623 COMMENTS ends with “at least twice (and conjecture is that exactly twice).” Together with NAME and the opening of COMMENTS, this asks for exact multiplicity in A119616 for prime values attained at composite indices."
+        },
+        "dependencies": "The frozen target uses Mathlib’s Nat.divisors, Multiset.esymm and natural primality. The registered proof citation depends on the pinned TrureTuring theorem with the same statement.",
+        "domains": "The source uses positive integers for the sequence indices. Lean uses naturals, restricts the trigger by 1 < n and keeps every natural m.",
+        "evidence": {
+          "audit_sha256": "3024dc61c90f74b627cf1a4144fcc57b90f2039065d88e1dc62ca5c00e8238a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4af3a3aa4e9f3679a718b3104a1baa826936590383a1fcd2203ffdf134145964"
+        },
+        "nonvacuity": "The initial example shown in A119623 has composite index 6 and prime value 47. The two exhibited indices 6 and 47 are distinct.",
+        "preparer": "site-publication-d6880d02b1640b068ad24caef6dcaa7d08e24750",
+        "reviewer": "site-review-n_AS6_X8QjuqIQi4-KnY8AOGdYWMJ1Zdo0qhMLidEaA",
+        "source_sha256": "10a13c20ae4f787c69593346076102c748abc7c4dd21732c07edcddf172df916",
+        "target_digest": "576cbf9929431590363c9b1a2e6d160d9bfd1cf053f863d6f3a69b949a92cb80"
+      },
       "source": {
         "authors": [
           "Zak Seidov"
@@ -34,7 +58,7 @@
         "revision": "d6880d02b1640b068ad24caef6dcaa7d08e24750",
         "sha256": "10a13c20ae4f787c69593346076102c748abc7c4dd21732c07edcddf172df916"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "576cbf9929431590363c9b1a2e6d160d9bfd1cf053f863d6f3a69b949a92cb80"
     }
   }
