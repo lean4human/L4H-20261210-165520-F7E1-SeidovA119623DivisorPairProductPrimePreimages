@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-165520-F7E1-SeidovA119623DivisorPairProductPrimePreimages",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $S_2(n)$ be the second elementary symmetric function of its positive divisors. Equivalently, $S_2(n)$ is the sum of $de$ over all unordered pairs of distinct positive divisors $d$ and $e$ of $n$. This is the value of OEIS A119616 at index $n$.\n\nSeidov conjectured that if $n$ is composite and $p=S_2(n)$ is prime, then for every positive integer $m$, the equality $S_2(m)=p$ holds if and only if $m=n$ or $m=p$. Thus $p$ occurs exactly twice in A119616, at the composite index $n$ and at the prime index $p$.",
+          "title": "Seidov’s divisor-pair product sum conjecture (OEIS A119623)",
+          "value": "The conjecture asks whether a prime value of the divisor-pair product sum can occur at more than one composite index."
+        },
+        "zh": {
+          "statement": "对于每个正整数 $n$，记其正约数的二阶初等对称函数为 $S_2(n)$。等价地，$S_2(n)$ 是 $n$ 的不同正约数 $d$ 和 $e$ 的乘积 $de$ 之和，每个无序对只计一次。这就是 OEIS A119616 在下标 $n$ 处的值。\n\n塞多夫猜想，若 $n$ 是合数且 $p=S_2(n)$ 是素数，则对每个正整数 $m$，$S_2(m)=p$ 当且仅当 $m=n$ 或 $m=p$。也就是说，$p$ 在 A119616 中恰好出现两次，分别位于合数下标 $n$ 和素数下标 $p$。",
+          "title": "塞多夫关于约数对乘积和的猜想（OEIS A119623）",
+          "value": "该猜想问的是，约数对乘积和的同一个素数值是否可能在多个合数下标处出现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zak Seidov"
+        ],
+        "locator": "A119623, COMMENTS, final clause, “at least twice (and conjecture is that exactly twice).” The NAME and the preceding sentences of COMMENTS specify the composite inputs and their prime values in A119616.",
+        "path": "README.md",
+        "prior_credit": "Zak Seidov posed the conjecture in OEIS A119623 in 2006. At the cited commit, TrureTuring’s seidov_conjecture proves both directions of the preimage characterization, including exclusion of all further natural-number preimages.",
+        "revision": "d6880d02b1640b068ad24caef6dcaa7d08e24750",
+        "sha256": "10a13c20ae4f787c69593346076102c748abc7c4dd21732c07edcddf172df916"
+      },
+      "state": "preparing",
+      "target_digest": "576cbf9929431590363c9b1a2e6d160d9bfd1cf053f863d6f3a69b949a92cb80"
+    }
+  }
 }
