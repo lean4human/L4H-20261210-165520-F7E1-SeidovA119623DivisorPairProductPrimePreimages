@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the divisor multiset has one element, with no two-element selections. At n = 0 Lean uses the empty divisor set and its second elementary symmetric sum is zero.",
+      "clause": "divisor-pair-sum",
+      "conclusion": "The code n.divisors.val.esymm 2 evaluates to the second elementary symmetric sum of the divisors and gives the value of A119616 at n.",
+      "definitions": "The underlying multiset of the divisor finset lists each positive divisor once for positive n. Its second elementary symmetric sum counts one product per unordered pair of distinct divisors.",
+      "dependencies": "The target imports Mathlib for the natural divisor finset, its underlying multiset and the elementary symmetric function. The pinned upstream definition has the same body.",
+      "hypotheses": "Positivity describes the original sequence indices. The later primality and compositeness hypotheses restrict the conjecture and leave the definition of S2 total.",
+      "nonvacuity": "At n = 6 the divisor set is {1, 2, 3, 6} and the six unordered divisor products sum to 47, the first value listed in the A119623 comments.",
+      "quantifiers": "The definition applies at each positive index n and the Lean function is defined at each natural index.",
+      "scope_and_credit": "OEIS A119616 supplies the sequence definition, quoted in A119623. The frozen module gives its Mathlib expression and TrureTuring cites the same sequence in the pinned definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound 1 < n excludes both zero and one. The nonprimality guard excludes prime indices, while the prime-value guard excludes composite or zero values.",
+      "clause": "composite-index-and-prime-value",
+      "conclusion": "For each n satisfying all three guards, the consequent characterizes every preimage of its prime value S2(n).",
+      "definitions": "Compositeness of a natural number is expressed by the conjunction of nonprimality and the strict inequality 1 < n.",
+      "dependencies": "Mathlib supplies the natural primality predicate. The prime-value guard uses the same S2 definition as the preimage clause.",
+      "hypotheses": "The three Lean arrows assert nonprimality of n, strict inequality 1 < n and primality of the value S2(n).",
+      "nonvacuity": "The first A119623 term is 6, a composite integer, and the corresponding first value listed in COMMENTS is 47, a prime.",
+      "quantifiers": "The statement ranges over every qualifying composite index n. The symbol p is determined by n as S2(n).",
+      "scope_and_credit": "A119623 NAME and the opening of COMMENTS identify exactly this class of composite indices. The final COMMENTS clause attaches Seidov’s conjecture to their prime values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and one have S2 value zero because their Lean divisor sets contain fewer than two elements. The prime p is positive and hence neither index can map to p.",
+      "clause": "all-preimages-in-both-directions",
+      "conclusion": "The forward implication excludes every further index. The reverse implication gives equality at each of n and p, which are distinct because n is composite and p is prime.",
+      "definitions": "The source abbreviates S2(n) by p. Substituting this value for p gives the displayed Lean equality and the second index in the disjunction.",
+      "dependencies": "The source states the prime-index identity s2(p)=p. The frozen target states the full equivalence and TrureTuring’s seidov_conjecture proves that same equivalence at the pinned revision.",
+      "hypotheses": "The guards on n and its value remain in force. The comparison index m is universally quantified and may be prime, composite, zero or one.",
+      "nonvacuity": "At the first displayed pair n = 6 and p = 47, the two indices are distinct, S2(6) equals 47 and the prime index 47 also has value 47.",
+      "quantifiers": "For each n satisfying the preceding guards, every natural m is tested. The source covers every positive m and the sole enlarged case is m = 0.",
+      "scope_and_credit": "Seidov’s final COMMENTS clause supplies the exact multiplicity claim. TrureTuring’s later theorem covers arbitrary qualifying inputs and supplies both directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest prime is 2 and its unique divisor pair is {1, 2}. Primality gives p > 1, so 1 and p are distinct for every prime.",
+      "clause": "prime-index-occurrence",
+      "conclusion": "The identity gives S2(p)=p and ensures the equality at m = S2(n), one of the two cases of the reverse implication.",
+      "definitions": "The second elementary symmetric sum of the two distinct divisors 1 and p consists of the single product 1 times p.",
+      "dependencies": "The prime-index identity follows from primality and the S2 definition. The pinned upstream theorem includes a proof of the identity at lines 436 to 440.",
+      "hypotheses": "Primality of p guarantees the two-divisor description. In the target it is supplied by the guard (A119623.S2 n).Prime.",
+      "nonvacuity": "The prime value 47 listed at the qualifying composite index 6 also occurs at index 47, whose two positive divisors are 1 and 47.",
+      "quantifiers": "The identity holds for each prime p and is applied to the prime value p = S2(n) of every qualifying composite index.",
+      "scope_and_credit": "A119623 COMMENTS already gives the prime-index identity and hence the second occurrence. The conjectural part in that entry is the exclusion of every further occurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the only divisor is 1 and its symmetric sum of degree two is zero. Both the source and Lean already include index one in their tests.",
+      "clause": "zero-index-extension",
+      "conclusion": "At m = 0 both sides of the biconditional are false since S2(0) = 0, n > 1 and p > 1. Thus the additional natural index preserves the positive-index assertion.",
+      "definitions": "Mathlib defines the natural divisor finset of zero as empty. Its underlying multiset has no selections of size two, so its second elementary symmetric sum is zero.",
+      "dependencies": "This equivalence uses Mathlib’s divisor-set convention and primality of the common value. The pinned proof explicitly handles m = 0 and m = 1 at lines 484 to 494.",
+      "hypotheses": "The trigger gives n > 1 and p = S2(n) prime. These guards make both designated preimages positive and make p nonzero.",
+      "nonvacuity": "The example with n = 6 and p = 47 still supplies both positive preimages. The zero-index check applies even with these trigger hypotheses inhabited.",
+      "quantifiers": "Lean extends the positive comparison indices by one natural index, m = 0. The bound on n still ensures a positive composite trigger.",
+      "scope_and_credit": "Quantification over positive sequence indices is the source reading. The frozen README documents the zero convention used to express it over the natural numbers.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4af3a3aa4e9f3679a718b3104a1baa826936590383a1fcd2203ffdf134145964",
+  "repository": "lean4human/L4H-20261210-165520-F7E1-SeidovA119623DivisorPairProductPrimePreimages",
+  "reviewer_operation": "site-review-n_AS6_X8QjuqIQi4-KnY8AOGdYWMJ1Zdo0qhMLidEaA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked A119623 NAME, COMMENTS, the finite data and enumeration code, CROSSREFS and AUTHOR against both decoded statements, the frozen README and the Lean definition and target. The final COMMENTS clause is the single conjecture. Its comparison set is A119616, and the displayed positive index and prime-value conditions map to the Lean binders and guards. The biconditional gives exactly the composite and prime indices and excludes every other occurrence. The Mathlib value at zero makes the additional natural index harmless. The index-structure lemma is documented in the later fixed proof, and the OEIS entry supplies no separate classification or infinitude question.",
+  "source_digest": "10a13c20ae4f787c69593346076102c748abc7c4dd21732c07edcddf172df916",
+  "target_id": "proposition"
+}
